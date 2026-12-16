@@ -145,7 +145,7 @@ class MainActivity : Activity() {
         base(t.name)
         heading("Ilustración de referencia")
         content.addView(photoView(t),LinearLayout.LayoutParams(-1,280))
-        paragraph(if(t.name in setOf("Mae-geri","Yoko-geri","Oi-zuki","Age-uke","Gedan-barai","Mawashi-geri","Ura-mawashi-geri")) "Fotografía de referencia específica. Se guarda en el teléfono después de cargarla por primera vez con Internet." else "Todavía no hay una fotografía verificada de esta técnica. No mostramos otra técnica en su lugar; la imagen se añadirá cuando encontremos una referencia correcta.")
+        paragraph(if(t.name in setOf("Mae-geri","Yoko-geri","Oi-zuki","Age-uke","Gedan-barai","Mawashi-geri","Ura-mawashi-geri","Shuto-uke")) "Fotografía de referencia específica. Se guarda en el teléfono después de cargarla por primera vez con Internet." else "Todavía no hay una fotografía verificada de esta técnica. No mostramos otra técnica en su lugar; la imagen se añadirá cuando encontremos una referencia correcta.")
         paragraph("La fotografía se guarda en el teléfono la primera vez que tengas Internet; después podrás verla sin conexión. Las imágenes son referencias visuales: aprende la técnica con un instructor.")
         heading("¿Para qué sirve?")
         paragraph(t.purpose)
@@ -159,13 +159,13 @@ class MainActivity : Activity() {
     private fun photoView(t:Technique): ImageView {
         val view=ImageView(this).apply { scaleType=ImageView.ScaleType.FIT_CENTER; setBackgroundColor(Color.rgb(230,226,218)); contentDescription="Fotografía de referencia para ${t.name}" }
         val photo = when(t.name) {
-            "Mae-geri" -> "https://commons.wikimedia.org/wiki/Special:FilePath/Mae_geri%2C_precisi%C3%B3n_y_control_en_el_ataque.jpg"
-            "Yoko-geri" -> "https://commons.wikimedia.org/wiki/Special:FilePath/Sokuto_meets_gedan_barai.jpg"
-            "Oi-zuki" -> "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Oi_Zuki.jpg/960px-Oi_Zuki.jpg"
+            "Mae-geri" -> "https://commons.wikimedia.org/wiki/Special:FilePath/Horst_Espeloer_2014-01-17_Mae-geri.jpg"
+            "Yoko-geri" -> "https://commons.wikimedia.org/wiki/Special:FilePath/Yoko_geri_by_Damien_Dovy.jpg"
+            "Oi-zuki" -> "https://commons.wikimedia.org/wiki/Special:FilePath/EVD-kumite-072.jpg"
             "Age-uke" -> "https://commons.wikimedia.org/wiki/Special:FilePath/Ageuke.jpg"
             "Gedan-barai" -> "https://commons.wikimedia.org/wiki/Special:FilePath/EVD-kumite-064.jpg"
             "Mawashi-geri" -> "https://commons.wikimedia.org/wiki/Special:FilePath/Mawashi-geri_mit_Jos%C3%A8_Manuel_Egea.jpg"
-            "Ura-mawashi-geri" -> "https://commons.wikimedia.org/wiki/Special:FilePath/Ura-Mawashi-Geri.JPG"
+            "Ura-mawashi-geri" -> "https://commons.wikimedia.org/wiki/Special:FilePath/Ura-Mawashi-Geri.JPG"\n            "Shuto-uke" -> "https://commons.wikimedia.org/wiki/Special:FilePath/Shuto-uke_en_posici%C3%B3n_de_defensa.jpg"
             else -> null
         }
         if(photo==null) {
