@@ -165,7 +165,8 @@ class MainActivity : Activity() {
             "Age-uke" -> "https://commons.wikimedia.org/wiki/Special:FilePath/Ageuke.jpg"
             "Gedan-barai" -> "https://commons.wikimedia.org/wiki/Special:FilePath/EVD-kumite-064.jpg"
             "Mawashi-geri" -> "https://commons.wikimedia.org/wiki/Special:FilePath/Mawashi-geri_mit_Jos%C3%A8_Manuel_Egea.jpg"
-            "Ura-mawashi-geri" -> "https://commons.wikimedia.org/wiki/Special:FilePath/Ura-Mawashi-Geri.JPG"\n            "Shuto-uke" -> "https://commons.wikimedia.org/wiki/Special:FilePath/Shuto-uke_en_posici%C3%B3n_de_defensa.jpg"
+            "Ura-mawashi-geri" -> "https://commons.wikimedia.org/wiki/Special:FilePath/Ura-Mawashi-Geri.JPG"
+            "Shuto-uke" -> "https://commons.wikimedia.org/wiki/Special:FilePath/Shuto-uke_en_posici%C3%B3n_de_defensa.jpg"
             else -> null
         }
         if(photo==null) {
