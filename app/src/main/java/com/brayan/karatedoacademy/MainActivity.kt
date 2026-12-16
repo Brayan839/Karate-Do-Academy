@@ -8,6 +8,12 @@ import android.view.Gravity
 import android.view.View
 import android.widget.*
 import android.content.Context
+import android.graphics.BitmapFactory
+import android.widget.ImageView
+import java.io.File
+import java.io.FileOutputStream
+import java.net.HttpURLConnection
+import java.net.URL
 
 class MainActivity : Activity() {
     private lateinit var root: LinearLayout
@@ -95,8 +101,8 @@ class MainActivity : Activity() {
     private fun showTechnique(t:Technique) {
         base(t.name)
         heading("Ilustración de referencia")
-        content.addView(TechniqueDiagram(this,t.type),LinearLayout.LayoutParams(-1,260))
-        paragraph("La ilustración es esquemática: úsala para reconocer la postura y la dirección general, no como sustituto de una demostración presencial.")
+        content.addView(photoView(t),LinearLayout.LayoutParams(-1,280))
+        paragraph("La fotografía se guarda en el teléfono la primera vez que tengas Internet; después podrás verla sin conexión. Las imágenes son referencias visuales: aprende la técnica con un instructor.")
         heading("¿Para qué sirve?")
         paragraph(t.purpose)
         heading("Cómo estudiarla")
@@ -106,6 +112,35 @@ class MainActivity : Activity() {
         action("← Volver a todas las técnicas") { showTechniques() }
     }
 
+    private fun photoView(t:Technique): ImageView {
+        val view=ImageView(this).apply { scaleType=ImageView.ScaleType.FIT_CENTER; setBackgroundColor(Color.rgb(230,226,218)); contentDescription="Fotografía real de referencia para " + t.name }
+        val photo = when {
+            t.name.contains("Mae-geri") -> "mae_geri" to "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Horst_Espeloer_2014-01-17_Mae-geri.jpg/960px-Horst_Espeloer_2014-01-17_Mae-geri.jpg"
+            t.name.contains("Yoko-geri") -> "yoko_geri" to "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Yoko_geri_by_Damien_Dovy.jpg/960px-Yoko_geri_by_Damien_Dovy.jpg"
+            t.name.contains("Oi-zuki") || t.name.contains("choku-zuki") -> "oi_zuki" to "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Oi_Zuki.jpg/960px-Oi_Zuki.jpg"
+            else -> "mae_geri" to "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Horst_Espeloer_2014-01-17_Mae-geri.jpg/960px-Horst_Espeloer_2014-01-17_Mae-geri.jpg"
+        }
+        val key=photo.first
+        view.tag=key
+        val file=File(cacheDir,"karate_" + key + ".jpg")
+        fun showCached() { if(file.exists()) BitmapFactory.decodeFile(file.absolutePath)?.let { view.setImageBitmap(it) } }
+        showCached()
+        if(!file.exists()) Thread {
+            try {
+                val connection=URL(photo.second).openConnection() as HttpURLConnection
+                connection.connectTimeout=12000; connection.readTimeout=15000
+                connection.setRequestProperty("User-Agent","KarateDoAcademy/1.1")
+                connection.connect()
+                connection.inputStream.use { input ->
+                    val bitmap=BitmapFactory.decodeStream(input)
+                    bitmap?.let { b -> FileOutputStream(file).use { out -> b.compress(Bitmap.CompressFormat.JPEG,88,out) } }
+                }
+                connection.disconnect()
+                runOnUiThread { if(view.tag==key) showCached() }
+            } catch (_:Exception) { runOnUiThread { if(view.tag==key) view.setImageDrawable(null) } }
+        }.start()
+        return view
+    }
     private fun showClasses() {
         base("Plan para principiantes · 8 semanas")
         val weeks=listOf("Semana 1 · saludo, postura y equilibrio","Semana 2 · desplazamientos lentos","Semana 3 · puño directo al aire","Semana 4 · defensas básicas al aire","Semana 5 · equilibrio y preparación de patadas bajas","Semana 6 · coordinación de postura y defensa","Semana 7 · repaso de movimientos","Semana 8 · repaso con instructor")
