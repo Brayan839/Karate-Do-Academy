@@ -14,6 +14,8 @@ import java.io.File
 import java.io.FileOutputStream
 import java.net.HttpURLConnection
 import java.net.URL
+import java.net.URLEncoder
+import org.json.JSONObject
 
 class MainActivity : Activity() {
     private lateinit var root: LinearLayout
@@ -145,8 +147,8 @@ class MainActivity : Activity() {
         base(t.name)
         heading("Ilustración de referencia")
         content.addView(photoView(t),LinearLayout.LayoutParams(-1,280))
-        paragraph(if(t.name in setOf("Mae-geri","Yoko-geri","Oi-zuki","Age-uke","Gedan-barai","Mawashi-geri","Ura-mawashi-geri","Shuto-uke")) "Fotografía de referencia específica. Se guarda en el teléfono después de cargarla por primera vez con Internet." else "Todavía no hay una fotografía verificada de esta técnica. No mostramos otra técnica en su lugar; la imagen se añadirá cuando encontremos una referencia correcta.")
-        paragraph("La fotografía se guarda en el teléfono la primera vez que tengas Internet; después podrás verla sin conexión. Las imágenes son referencias visuales: aprende la técnica con un instructor.")
+        paragraph("Buscamos una fotografía de esta técnica en Wikimedia Commons. Cuando se encuentre y se cargue, quedará guardada en el teléfono para verla después sin conexión.")
+        paragraph("Las fotografías son referencias visuales y pueden variar según el estilo. Aprende la ejecución correcta con un instructor cualificado.")
         heading("¿Para qué sirve?")
         paragraph(t.purpose)
         heading("Cómo estudiarla")
@@ -157,24 +159,72 @@ class MainActivity : Activity() {
     }
 
     private fun photoView(t:Technique): ImageView {
-        val view=ImageView(this).apply { scaleType=ImageView.ScaleType.FIT_CENTER; setBackgroundColor(Color.rgb(230,226,218)); contentDescription="Fotografía de referencia para ${t.name}" }
-        val photo = when(t.name) {
-            "Mae-geri" -> "https://commons.wikimedia.org/wiki/Special:FilePath/Horst_Espeloer_2014-01-17_Mae-geri.jpg"
-            "Yoko-geri" -> "https://commons.wikimedia.org/wiki/Special:FilePath/Yoko_geri_by_Damien_Dovy.jpg"
-            "Oi-zuki" -> "https://commons.wikimedia.org/wiki/Special:FilePath/EVD-kumite-072.jpg"
-            "Age-uke" -> "https://commons.wikimedia.org/wiki/Special:FilePath/Ageuke.jpg"
-            "Gedan-barai" -> "https://commons.wikimedia.org/wiki/Special:FilePath/EVD-kumite-064.jpg"
-            "Mawashi-geri" -> "https://commons.wikimedia.org/wiki/Special:FilePath/Mawashi-geri_mit_Jos%C3%A8_Manuel_Egea.jpg"
-            "Ura-mawashi-geri" -> "https://commons.wikimedia.org/wiki/Special:FilePath/Ura-Mawashi-Geri.JPG"
-            "Shuto-uke" -> "https://commons.wikimedia.org/wiki/Special:FilePath/Shuto-uke_en_posici%C3%B3n_de_defensa.jpg"
-            else -> null
+        val view=ImageView(this).apply {
+            scaleType=ImageView.ScaleType.FIT_CENTER
+            setBackgroundColor(Color.rgb(230,226,218))
+            contentDescription="Fotografía de referencia para ${t.name}"
         }
-        if(photo==null) {
-            view.setImageDrawable(null)
-            view.setBackgroundColor(Color.rgb(230,226,218))
-            view.contentDescription="No hay todavía una fotografía verificada para ${t.name}"
-        } else loadPhoto(view,photo,"tecnica_"+t.name.lowercase().replace(" ","_"))
+        loadTechniquePhoto(view,t)
         return view
+    }
+
+    // Busca una imagen para cada técnica, en lugar de limitarse a ocho enlaces fijos.
+    private fun loadTechniquePhoto(view:ImageView,t:Technique) {
+        val key="tecnica_"+t.name.lowercase().replace(" ","_")
+        val file=File(cacheDir,"karate_"+key+".jpg")
+        if(file.exists()) {
+            val cached=BitmapFactory.decodeFile(file.absolutePath)
+            if(cached!=null) {
+                view.setImageBitmap(cached)
+                return
+            } else file.delete()
+        }
+        view.setImageBitmap(photoPlaceholder("Buscando foto de ${t.name}…"))
+        Thread {
+            var connection:HttpURLConnection?=null
+            try {
+                val query=URLEncoder.encode("karate ${t.name} technique","UTF-8")
+                val api="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=$query&gsrlimit=8&prop=imageinfo&iiprop=url&iiurlwidth=1200&format=json"
+                connection=(URL(api).openConnection() as HttpURLConnection).apply {
+                    connectTimeout=20000
+                    readTimeout=25000
+                    instanceFollowRedirects=true
+                    requestMethod="GET"
+                    setRequestProperty("User-Agent","KarateDoAcademy/1.4 (educational Android app)")
+                }
+                connection.connect()
+                if(connection.responseCode !in 200..299) throw java.io.IOException("No se pudo buscar la fotografía")
+                val response=connection.inputStream.bufferedReader().use { it.readText() }
+                val pages=JSONObject(response).optJSONObject("query")?.optJSONObject("pages")
+                    ?: throw java.io.IOException("No hay resultados para esta técnica")
+                var imageUrl:String?=null
+                val keys=pages.keys()
+                while(keys.hasNext() && imageUrl==null) {
+                    val page=pages.optJSONObject(keys.next()) ?: continue
+                    val title=page.optString("title","").lowercase()
+                    val info=page.optJSONArray("imageinfo")?.optJSONObject(0)
+                    val candidate=info?.optString("thumburl")?.takeIf { it.isNotBlank() }
+                        ?: info?.optString("url")?.takeIf { it.isNotBlank() }
+                    // Preferimos resultados cuyo nombre mencione karate o el nombre de la técnica.
+                    if(candidate!=null && (title.contains("karate") || title.contains(t.name.lowercase().replace("-","")) || title.contains(t.name.lowercase().replace("-"," ")))) {
+                        imageUrl=candidate
+                    }
+                }
+                if(imageUrl==null) throw java.io.IOException("No se encontró una foto suficientemente relacionada")
+                runOnUiThread {
+                    if(!isFinishing && !isDestroyed) loadPhoto(view,imageUrl!!,key)
+                }
+            } catch (_:Exception) {
+                runOnUiThread {
+                    if(!isFinishing && !isDestroyed) {
+                        view.setImageBitmap(photoPlaceholder("Foto no encontrada. Prueba con Internet."))
+                        view.contentDescription="No se encontró una fotografía para ${t.name}"
+                    }
+                }
+            } finally {
+                connection?.disconnect()
+            }
+        }.start()
     }
 
     private fun photoPlaceholder(message:String): Bitmap {
