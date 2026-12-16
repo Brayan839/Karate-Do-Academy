@@ -177,23 +177,87 @@ class MainActivity : Activity() {
         return view
     }
 
+    private fun photoPlaceholder(message:String): Bitmap {
+        val bitmap=Bitmap.createBitmap(1200,600,Bitmap.Config.ARGB_8888)
+        val canvas=Canvas(bitmap)
+        canvas.drawColor(Color.rgb(230,226,218))
+        val paint=Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color=Color.rgb(45,52,62)
+            textAlign=Paint.Align.CENTER
+            textSize=42f
+            typeface=Typeface.create("sans-serif-medium",Typeface.BOLD)
+        }
+        canvas.drawText("🥋 KARATE-DO ACADEMY",600f,265f,paint)
+        paint.textSize=30f
+        paint.typeface=Typeface.create("sans-serif",Typeface.NORMAL)
+        canvas.drawText(message,600f,325f,paint)
+        return bitmap
+    }
+
     private fun loadPhoto(view:ImageView,url:String,key:String) {
         val file=File(cacheDir,"karate_"+key+".jpg")
-        fun display() { if(file.exists()) BitmapFactory.decodeFile(file.absolutePath)?.let { view.setImageBitmap(it) } }
-        display()
-        if(!file.exists()) Thread {
+        val loading=photoPlaceholder("Cargando fotografía…")
+        view.setImageBitmap(loading)
+
+        fun showFailure() {
+            view.setImageBitmap(photoPlaceholder("No se pudo cargar la foto. Revisa Internet."))
+            view.contentDescription="No se pudo cargar la fotografía. Comprueba la conexión a Internet."
+        }
+
+        fun showCached():Boolean {
+            if(!file.exists()) return false
+            val bitmap=BitmapFactory.decodeFile(file.absolutePath)
+            if(bitmap==null) {
+                file.delete()
+                return false
+            }
+            view.setImageBitmap(bitmap)
+            return true
+        }
+
+        if(showCached()) return
+
+        Thread {
+            var connection:HttpURLConnection?=null
             try {
-                val connection=URL(url).openConnection() as HttpURLConnection
-                connection.connectTimeout=12000; connection.readTimeout=15000
-                connection.setRequestProperty("User-Agent","KarateDoAcademy/1.2 (educational app)")
-                connection.connect()
-                connection.inputStream.use { input ->
-                    val bitmap=BitmapFactory.decodeStream(input)
-                    bitmap?.let { b -> FileOutputStream(file).use { out -> b.compress(Bitmap.CompressFormat.JPEG,88,out) } }
+                connection=(URL(url).openConnection() as HttpURLConnection).apply {
+                    connectTimeout=20000
+                    readTimeout=25000
+                    instanceFollowRedirects=true
+                    requestMethod="GET"
+                    setRequestProperty("User-Agent","Mozilla/5.0 (compatible; KarateDoAcademy/1.3; educational app)")
+                    setRequestProperty("Accept","image/avif,image/webp,image/apng,image/*,*/*;q=0.8")
                 }
-                connection.disconnect()
-                runOnUiThread { display() }
-            } catch (_:Exception) { }
+                connection.connect()
+                val status=connection.responseCode
+                if(status !in 200..299) throw java.io.IOException("HTTP $status")
+                val contentType=connection.contentType.orEmpty()
+                if(!contentType.startsWith("image/")) throw java.io.IOException("La respuesta no es una imagen")
+                val bytes=connection.inputStream.use { it.readBytes() }
+                val bitmap=BitmapFactory.decodeByteArray(bytes,0,bytes.size)
+                    ?: throw java.io.IOException("No se pudo interpretar la imagen")
+                val temporary=File(cacheDir,"karate_"+key+".tmp")
+                FileOutputStream(temporary).use { out ->
+                    if(!bitmap.compress(Bitmap.CompressFormat.JPEG,90,out)) throw java.io.IOException("No se pudo guardar la imagen")
+                    out.flush()
+                }
+                if(!temporary.renameTo(file)) {
+                    temporary.copyTo(file,true)
+                    temporary.delete()
+                }
+                runOnUiThread {
+                    if(!isFinishing && !isDestroyed) {
+                        view.setImageBitmap(bitmap)
+                        view.contentDescription="Fotografía de referencia cargada correctamente"
+                    }
+                }
+            } catch (_:Exception) {
+                runOnUiThread {
+                    if(!isFinishing && !isDestroyed) showFailure()
+                }
+            } finally {
+                connection?.disconnect()
+            }
         }.start()
     }
 
