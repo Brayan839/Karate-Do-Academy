@@ -146,7 +146,7 @@ class MainActivity : Activity() {
     private fun showTechnique(t:Technique) {
         base(t.name)
         heading("Ilustración de referencia")
-        content.addView(photoView(t),LinearLayout.LayoutParams(-1,280))
+        content.addView(photoView(t),LinearLayout.LayoutParams(-1,420))
         paragraph("Buscamos una fotografía de esta técnica en Wikimedia Commons. Cuando se encuentre y se cargue, quedará guardada en el teléfono para verla después sin conexión.")
         paragraph("Las fotografías son referencias visuales y pueden variar según el estilo. Aprende la ejecución correcta con un instructor cualificado.")
         heading("¿Para qué sirve?")
@@ -160,7 +160,8 @@ class MainActivity : Activity() {
 
     private fun photoView(t:Technique): ImageView {
         val view=ImageView(this).apply {
-            scaleType=ImageView.ScaleType.FIT_CENTER
+            scaleType=ImageView.ScaleType.CENTER_CROP
+            adjustViewBounds=false
             setBackgroundColor(Color.rgb(230,226,218))
             contentDescription="Fotografía de referencia para ${t.name}"
         }
@@ -170,7 +171,7 @@ class MainActivity : Activity() {
 
     // Busca una imagen para cada técnica, en lugar de limitarse a ocho enlaces fijos.
     private fun loadTechniquePhoto(view:ImageView,t:Technique) {
-        val key="tecnica_"+t.name.lowercase().replace(" ","_")
+        val key="tecnica_v2_"+t.name.lowercase().replace(" ","_")
         val file=File(cacheDir,"karate_"+key+".jpg")
         if(file.exists()) {
             val cached=BitmapFactory.decodeFile(file.absolutePath)
@@ -183,8 +184,8 @@ class MainActivity : Activity() {
         Thread {
             var connection:HttpURLConnection?=null
             try {
-                val query=URLEncoder.encode("karate ${t.name} technique","UTF-8")
-                val api="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=$query&gsrlimit=8&prop=imageinfo&iiprop=url&iiurlwidth=1200&format=json"
+                val query=URLEncoder.encode("intitle:\"${t.name}\"","UTF-8")
+                val api="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=$query&gsrlimit=20&prop=imageinfo&iiprop=url&iiurlwidth=1600&format=json"
                 connection=(URL(api).openConnection() as HttpURLConnection).apply {
                     connectTimeout=20000
                     readTimeout=25000
@@ -198,17 +199,18 @@ class MainActivity : Activity() {
                 val pages=JSONObject(response).optJSONObject("query")?.optJSONObject("pages")
                     ?: throw java.io.IOException("No hay resultados para esta técnica")
                 var imageUrl:String?=null
+                val wanted=t.name.lowercase().replace(Regex("[^a-z0-9]"),"")
                 val keys=pages.keys()
                 while(keys.hasNext() && imageUrl==null) {
                     val page=pages.optJSONObject(keys.next()) ?: continue
-                    val title=page.optString("title","").lowercase()
+                    val rawTitle=page.optString("title","")
+                    val title=rawTitle.substringAfter(":",rawTitle).lowercase()
+                    val normalizedTitle=title.replace(Regex("[^a-z0-9]"),"")
                     val info=page.optJSONArray("imageinfo")?.optJSONObject(0)
                     val candidate=info?.optString("thumburl")?.takeIf { it.isNotBlank() }
                         ?: info?.optString("url")?.takeIf { it.isNotBlank() }
-                    // Preferimos resultados cuyo nombre mencione karate o el nombre de la técnica.
-                    if(candidate!=null && (title.contains("karate") || title.contains(t.name.lowercase().replace("-","")) || title.contains(t.name.lowercase().replace("-"," ")))) {
-                        imageUrl=candidate
-                    }
+                    val titleMatches=normalizedTitle.contains(wanted) && normalizedTitle.length-wanted.length<=12
+                    if(candidate!=null && titleMatches) imageUrl=candidate
                 }
                 if(imageUrl==null) throw java.io.IOException("No se encontró una foto suficientemente relacionada")
                 runOnUiThread {
