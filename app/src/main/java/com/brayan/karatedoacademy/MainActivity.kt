@@ -42,24 +42,60 @@ class MainActivity : Activity() {
         Technique("Mae-geri","Patada",5,"Patada frontal; comienza estudiando el equilibrio.","1. Sujétate cerca de una pared solo si necesitas equilibrio.\n2. Eleva poco la rodilla.\n3. Extiende suavemente la pierna sin buscar altura.\n4. Baja el pie con control.","No patees objetos ni personas. No fuerces la altura; mejor con instructor."),
         Technique("Yoko-geri","Patada",5,"Patada lateral; se aprende con supervisión.","1. Practica primero levantar la rodilla sin extender.\n2. Mantén el tronco estable.\n3. Baja el pie lentamente.","No intentes una patada alta ni uses apoyo inestable."),
         Technique("Mawashi-geri","Patada",5,"Patada circular; requiere coordinación y guía.","1. Aprende primero el equilibrio sobre un pie.\n2. Eleva la rodilla solo un poco.\n3. Practica el giro suave de la cadera sin patear.","No hagas contacto ni giros rápidos. Aprende con instructor.")
+        ,Technique("Musubi-dachi","Posición",0,"Posición formal de saludo.","1. Junta los talones suavemente.\\n2. Abre las puntas de los pies sin forzar.\\n3. Mantén la espalda erguida.","No fuerces tobillos ni rodillas.")
+        ,Technique("Heiko-dachi","Posición",0,"Posición natural con pies paralelos.","1. Separa los pies cómodamente.\\n2. Orienta ambos pies al frente.\\n3. Reparte el peso.","Evita bloquear las rodillas.")
+        ,Technique("Hachiji-dachi","Posición",0,"Posición natural con puntas ligeramente abiertas.","1. Separa los pies al ancho cómodo.\\n2. Abre un poco las puntas.\\n3. Relaja hombros y rodillas.","No exageres la apertura.")
+        ,Technique("Kiba-dachi","Posición",0,"Posición de jinete para trabajar estabilidad.","1. Separa los pies.\\n2. Flexiona poco las rodillas.\\n3. Mantén el tronco vertical.","No bajes más de lo que tu movilidad permite.")
+        ,Technique("Shiko-dachi","Posición",0,"Posición amplia usada en varios estilos.","1. Abre los pies con comodidad.\\n2. Flexiona suavemente.\\n3. Mantén las rodillas alineadas con los pies.","Detente si sientes dolor.")
+        ,Technique("Neko-ashi-dachi","Posición",0,"Posición de gato que requiere equilibrio.","1. Coloca la mayor parte del peso atrás.\\n2. Apoya delante con suavidad.\\n3. Mantén el cuerpo erguido.","Practica cerca de un apoyo estable.")
+        ,Technique("Sanchin-dachi","Posición",0,"Posición corta de estabilidad.","1. Coloca un pie delante del otro.\\n2. Mantén las rodillas suaves.\\n3. Respira con naturalidad.","Apréndela con instructor de tu estilo.")
+        ,Technique("Hangetsu-dachi","Posición",0,"Posición de media luna presente en Shotokan.","1. Coloca los pies en una base cómoda.\\n2. Flexiona suavemente.\\n3. Mantén la postura estable.","No fuerces la rotación de las rodillas.")
+        ,Technique("Fudo-dachi","Posición",0,"Posición firme y equilibrada.","1. Separa los pies.\\n2. Flexiona ligeramente.\\n3. Mantén el peso centrado.","Prioriza comodidad y equilibrio.")
+        ,Technique("Gyaku-zuki","Puño",3,"Puño inverso coordinado con la cadera.","1. Practica primero la postura.\\n2. Extiende el puño contrario a la pierna adelantada al aire.\\n3. Regresa con control.","No bloquees el codo ni golpees objetos.")
+        ,Technique("Kizami-zuki","Puño",3,"Puño directo corto con la mano adelantada.","1. Adopta una postura cómoda.\\n2. Extiende suavemente la mano adelantada.\\n3. Regresa sin perder equilibrio.","Practica al aire, sin contacto.")
+        ,Technique("Uraken-uchi","Puño",3,"Golpe técnico con el dorso del puño, estudiado sin contacto.","1. Mantén la muñeca alineada.\\n2. Ensaya una trayectoria pequeña y lenta.\\n3. Regresa a guardia.","No impactes superficies ni personas.")
+        ,Technique("Tate-zuki","Puño",3,"Puño vertical utilizado en distintas escuelas.","1. Cierra la mano sin apretar en exceso.\\n2. Mantén la muñeca recta.\\n3. Extiende lentamente al aire.","No hiperextiendas el codo.")
+        ,Technique("Mawashi-zuki","Puño",3,"Trayectoria circular de puño.","1. Aprende primero el recorrido sin fuerza.\\n2. Gira suavemente el torso.\\n3. Vuelve a la posición inicial.","No practiques con un compañero sin instructor.")
+        ,Technique("Kagi-zuki","Puño",3,"Puño curvo o de gancho en kihon.","1. Mantén el codo flexionado.\\n2. Ensaya un arco corto y controlado.\\n3. Regresa a guardia.","No hagas contacto.")
+        ,Technique("Shuto-uchi","Puño",3,"Técnica de mano abierta con el borde externo.","1. Mantén los dedos juntos y relajados.\\n2. Practica lentamente el recorrido.\\n3. Detén el movimiento con control.","No golpees objetos.")
+        ,Technique("Haito-uchi","Puño",3,"Técnica de mano abierta con el borde interno.","1. Mantén la mano relajada.\\n2. Estudia el movimiento lentamente.\\n3. Regresa a guardia.","Solo como ejercicio técnico al aire.")
+        ,Technique("Tettsui-uchi","Puño",3,"Golpe de martillo estudiado como forma técnica.","1. Mantén la muñeca alineada.\\n2. Ensaya el recorrido sin impacto.\\n3. Vuelve lentamente.","No golpees superficies.")
+        ,Technique("Empi-uchi","Puño",3,"Técnica de codo conocida también como hiji-ate.","1. Mantén el brazo cerca del cuerpo.\\n2. Practica un recorrido corto sin contacto.\\n3. Regresa a posición.","No practiques con otra persona.")
+        ,Technique("Shuto-uke","Defensa",4,"Defensa con mano abierta, común en varios katas.","1. Coloca las manos relajadas.\\n2. Practica la trayectoria lentamente.\\n3. Mantén hombros sueltos.","No bloquees golpes reales.")
+        ,Technique("Morote-uke","Defensa",4,"Defensa reforzada con ambos brazos.","1. Parte de una posición estable.\\n2. Coordina ambos brazos despacio.\\n3. Regresa con control.","Aprende la forma exacta con instructor.")
+        ,Technique("Juji-uke","Defensa",4,"Defensa cruzada con los antebrazos.","1. Cruza los antebrazos sin apretar.\\n2. Mantén las manos relajadas.\\n3. Abre lentamente.","No hagas contacto.")
+        ,Technique("Kake-uke","Defensa",4,"Movimiento de enganche o recepción.","1. Practica la trayectoria sin compañero.\\n2. Mantén el codo cómodo.\\n3. Regresa despacio.","No agarres ni retuerzas a nadie.")
+        ,Technique("Nagashi-uke","Defensa",4,"Desvío suave de una trayectoria imaginaria.","1. Mantén la postura estable.\\n2. Desplaza el antebrazo con suavidad.\\n3. Recupera guardia.","No pruebes con ataques reales.")
+        ,Technique("Otoshi-uke","Defensa",4,"Defensa descendente.","1. Eleva el brazo solo lo necesario.\\n2. Desciende con control.\\n3. Vuelve a la guardia.","Evita movimientos bruscos.")
+        ,Technique("Ushiro-geri","Patada",5,"Patada hacia atrás; exige orientación y equilibrio.","1. Practica primero mirar por encima del hombro.\\n2. Eleva la rodilla sin extender.\\n3. Baja el pie lentamente.","No patees hacia personas u objetos.")
+        ,Technique("Yoko-geri-keage","Patada",5,"Variante ascendente de la patada lateral.","1. Practica el equilibrio.\\n2. Eleva la rodilla hacia un lado.\\n3. Extiende poco y recoge.","No busques altura.")
+        ,Technique("Yoko-geri-kekomi","Patada",5,"Variante penetrante de la patada lateral.","1. Practica primero la cámara de rodilla.\\n2. Mantén el tronco estable.\\n3. Recoge y baja el pie.","Solo al aire y con supervisión.")
+        ,Technique("Mae-geri-kekomi","Patada",5,"Variante de empuje de la patada frontal.","1. Practica elevar la rodilla.\\n2. Extiende lentamente sin impacto.\\n3. Recoge y apoya.","No golpees sacos ni personas sin instructor.")
+        ,Technique("Mikazuki-geri","Patada",5,"Patada creciente o semicircular.","1. Practica el equilibrio primero.\\n2. Traza un arco pequeño con el pie.\\n3. Baja con control.","No fuerces la cadera.")
+        ,Technique("Ura-mawashi-geri","Patada",5,"Patada circular inversa, de nivel avanzado.","1. Estudia primero la trayectoria sin patear.\\n2. Practica el giro despacio.\\n3. Regresa a una postura estable.","No intentes altura ni velocidad; requiere instructor.")
+        ,Technique("Hiza-geri","Patada",5,"Movimiento técnico de rodilla.","1. Mantén el equilibrio.\\n2. Eleva la rodilla poco.\\n3. Baja el pie con control.","No hagas contacto con nadie.")
+        ,Technique("Ashi-barai","Patada",5,"Barrido de pie que requiere aprendizaje supervisado.","1. Estudia el desplazamiento sin compañero.\\n2. Practica el equilibrio.\\n3. No intentes derribar a nadie.","No realices barridos ni derribos en casa.")
+        ,Technique("Suri-ashi","Desplazamiento",0,"Desplazamiento deslizante manteniendo la base.","1. Flexiona suavemente las rodillas.\\n2. Desliza un pie sin cruzarlos.\\n3. Mantén la cabeza a la misma altura.","Hazlo despacio sobre suelo no resbaladizo.")
+        ,Technique("Ayumi-ashi","Desplazamiento",0,"Paso natural hacia delante o atrás.","1. Da un paso cómodo.\\n2. Mantén el equilibrio.\\n3. Recupera la postura.","Deja espacio alrededor.")
+        ,Technique("Tsugi-ashi","Desplazamiento",0,"Paso de seguimiento sin cruzar los pies.","1. Avanza un pie.\\n2. Acerca el otro sin juntarlos del todo.\\n3. Mantén la base.","No aceleres al principio.")
+        ,Technique("Yori-ashi","Desplazamiento",0,"Deslizamiento coordinado de ambos pies.","1. Mantén una base cómoda.\\n2. Desliza y acompaña el otro pie.\\n3. Mantén la distancia entre pies.","Practica en superficie segura.")
+
     )
 
     override fun onCreate(savedInstanceState: Bundle?) { super.onCreate(savedInstanceState); showHome() }
 
     private fun base(title: String) {
         root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(cream) }
-        val header = TextView(this).apply {
-            text = "🥋  KARATE-DO ACADEMY\n$title"; textSize = 22f; setTextColor(Color.WHITE)
-            setBackgroundColor(ink); setPadding(18,20,18,20); gravity=Gravity.CENTER
-            setTypeface(null, Typeface.BOLD)
-        }
+        val header = LinearLayout(this).apply { orientation=LinearLayout.VERTICAL; gravity=Gravity.CENTER; setPadding(18,18,18,16); setBackgroundColor(ink) }
+        header.addView(TextView(this).apply { text="🥋 KARATE-DO ACADEMY"; textSize=21f; setTextColor(Color.WHITE); gravity=Gravity.CENTER; setTypeface(null,Typeface.BOLD) })
+        header.addView(TextView(this).apply { text=title.uppercase(); textSize=13f; setTextColor(Color.rgb(244,190,145)); gravity=Gravity.CENTER; setPadding(0,5,0,0); letterSpacing=.12f })
         root.addView(header)
         val scroll=ScrollView(this)
         content=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL; setPadding(16,14,16,22) }
         scroll.addView(content); root.addView(scroll,LinearLayout.LayoutParams(-1,0,1f))
         val nav=LinearLayout(this).apply { orientation=LinearLayout.HORIZONTAL; setBackgroundColor(ink) }
         listOf("Inicio","Técnicas","Clases","Katas","Progreso").forEach { label ->
-            val b=Button(this).apply { text=label; textSize=10f; setTextColor(Color.WHITE); setBackgroundColor(ink); isAllCaps=false }
+            val b=Button(this).apply { text=label; textSize=10f; setTextColor(Color.WHITE); setBackgroundColor(ink); isAllCaps=false; minWidth=0; setPadding(2,8,2,8) }
             b.setOnClickListener { when(label) {
                 "Inicio"->showHome(); "Técnicas"->showTechniques(); "Clases"->showClasses()
                 "Katas"->showKatas(); else->showProgress()
@@ -75,25 +111,32 @@ class MainActivity : Activity() {
     private fun card(title:String,body:String) { heading(title); paragraph(body) }
 
     private fun showHome() {
-        base("Tu academia visual")
-        paragraph("¡Bienvenido! Aprende los fundamentos del Karate-do con ilustraciones, explicaciones y práctica segura.")
-        content.addView(TechniqueDiagram(this,3).apply { contentDescription="Ilustración de una postura de karate" },LinearLayout.LayoutParams(-1,250))
-        action("📚 Abrir biblioteca ilustrada") { showTechniques() }
-        action("📅 Ver plan de 8 semanas") { showClasses() }
-        card("Cómo usar las lecciones","1. Abre Técnicas y elige un movimiento.\n2. Observa el dibujo de referencia.\n3. Lee los pasos y practica lentamente.\n4. Pide a un instructor que revise tu postura.")
-        card("Regla de oro","Karate significa disciplina, autocontrol y respeto. Esta app es educativa y no sustituye a un instructor adulto cualificado.")
+        base("Tu camino en el karate")
+        val hero=ImageView(this).apply { scaleType=ImageView.ScaleType.CENTER_CROP; setBackgroundColor(Color.rgb(30,38,49)); contentDescription="Fotografía de karate para la portada" }
+        content.addView(hero,LinearLayout.LayoutParams(-1,230))
+        loadPhoto(hero,"https://commons.wikimedia.org/wiki/Special:FilePath/EVD-kumite-064.jpg","portada_gedan")
+        heading("DISCIPLINA · RESPETO · CONSTANCIA")
+        paragraph("Aprende los fundamentos del Karate-do con una biblioteca de técnicas, explicaciones paso a paso y práctica responsable.")
+        action("🥋 Explorar la biblioteca de técnicas") { showTechniques() }
+        action("📅 Comenzar el plan de 8 semanas") { showClasses() }
+        card("Biblioteca ampliada","Posiciones · puños y golpes de mano · defensas · patadas · desplazamientos y katas.")
+        card("Cómo aprender","Lee los pasos, observa la referencia cuando esté disponible y practica lentamente. Algunas técnicas avanzadas necesitan supervisión presencial.")
+        card("Importante","Esta aplicación es educativa. No enseña a pelear ni sustituye a un instructor cualificado. Practica sin contacto, con espacio libre y un adulto cerca.")
     }
 
     private fun showTechniques() {
-        base("Biblioteca ilustrada")
-        paragraph("Selecciona una técnica. Cada lección incluye un dibujo orientativo, pasos y consejos de seguridad.")
-        val groups=listOf("Posición","Puño","Defensa","Patada")
+        base("Biblioteca de técnicas")
+        paragraph("${techniques.size} movimientos organizados por familias. Las escuelas pueden usar nombres o variantes diferentes.")
+        val groups=listOf("Posición","Puño","Defensa","Patada","Desplazamiento")
         groups.forEach { group ->
-            heading(when(group){"Posición"->"🧍 POSICIONES";"Puño"->"✊ PUÑOS";"Defensa"->"🛡️ DEFENSAS";else->"🦵 PATADAS"})
-            techniques.filter { it.group==group }.forEach { t ->
-                val b=Button(this).apply { text=t.name+"  →"; isAllCaps=false; textSize=16f }
-                b.setOnClickListener { showTechnique(t) }
-                content.addView(b,LinearLayout.LayoutParams(-1,-2))
+            val items=techniques.filter { it.group==group }
+            if(items.isNotEmpty()) {
+                heading(when(group){"Posición"->"🧍 POSICIONES";"Puño"->"✊ PUÑOS Y GOLPES";"Defensa"->"🛡️ DEFENSAS";"Patada"->"🦵 PATADAS";else->"👣 DESPLAZAMIENTOS"}+"  ·  ${items.size}")
+                items.forEach { t ->
+                    val b=Button(this).apply { text=t.name+"   ›"; isAllCaps=false; textSize=15f; gravity=Gravity.CENTER_VERTICAL; setTextColor(ink); setBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.WHITE)); setPadding(18,12,18,12) }
+                    b.setOnClickListener { showTechnique(t) }
+                    val lp=LinearLayout.LayoutParams(-1,-2); lp.bottomMargin=7; content.addView(b,lp)
+                }
             }
         }
     }
@@ -102,6 +145,7 @@ class MainActivity : Activity() {
         base(t.name)
         heading("Ilustración de referencia")
         content.addView(photoView(t),LinearLayout.LayoutParams(-1,280))
+        paragraph(if(t.name in setOf("Mae-geri","Yoko-geri","Oi-zuki","Age-uke","Gedan-barai","Mawashi-geri","Ura-mawashi-geri")) "Fotografía de referencia específica. Se guarda en el teléfono después de cargarla por primera vez con Internet." else "Todavía no hay una fotografía verificada de esta técnica. No mostramos otra técnica en su lugar; la imagen se añadirá cuando encontremos una referencia correcta.")
         paragraph("La fotografía se guarda en el teléfono la primera vez que tengas Internet; después podrás verla sin conexión. Las imágenes son referencias visuales: aprende la técnica con un instructor.")
         heading("¿Para qué sirve?")
         paragraph(t.purpose)
@@ -113,34 +157,45 @@ class MainActivity : Activity() {
     }
 
     private fun photoView(t:Technique): ImageView {
-        val view=ImageView(this).apply { scaleType=ImageView.ScaleType.FIT_CENTER; setBackgroundColor(Color.rgb(230,226,218)); contentDescription="Fotografía real de referencia para " + t.name }
-        val photo = when {
-            t.name.contains("Mae-geri") -> "mae_geri" to "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Horst_Espeloer_2014-01-17_Mae-geri.jpg/960px-Horst_Espeloer_2014-01-17_Mae-geri.jpg"
-            t.name.contains("Yoko-geri") -> "yoko_geri" to "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Yoko_geri_by_Damien_Dovy.jpg/960px-Yoko_geri_by_Damien_Dovy.jpg"
-            t.name.contains("Oi-zuki") || t.name.contains("choku-zuki") -> "oi_zuki" to "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Oi_Zuki.jpg/960px-Oi_Zuki.jpg"
-            else -> "mae_geri" to "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Horst_Espeloer_2014-01-17_Mae-geri.jpg/960px-Horst_Espeloer_2014-01-17_Mae-geri.jpg"
+        val view=ImageView(this).apply { scaleType=ImageView.ScaleType.FIT_CENTER; setBackgroundColor(Color.rgb(230,226,218)); contentDescription="Fotografía de referencia para ${t.name}" }
+        val photo = when(t.name) {
+            "Mae-geri" -> "https://commons.wikimedia.org/wiki/Special:FilePath/Mae_geri%2C_precisi%C3%B3n_y_control_en_el_ataque.jpg"
+            "Yoko-geri" -> "https://commons.wikimedia.org/wiki/Special:FilePath/Sokuto_meets_gedan_barai.jpg"
+            "Oi-zuki" -> "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Oi_Zuki.jpg/960px-Oi_Zuki.jpg"
+            "Age-uke" -> "https://commons.wikimedia.org/wiki/Special:FilePath/Ageuke.jpg"
+            "Gedan-barai" -> "https://commons.wikimedia.org/wiki/Special:FilePath/EVD-kumite-064.jpg"
+            "Mawashi-geri" -> "https://commons.wikimedia.org/wiki/Special:FilePath/Mawashi-geri_mit_Jos%C3%A8_Manuel_Egea.jpg"
+            "Ura-mawashi-geri" -> "https://commons.wikimedia.org/wiki/Special:FilePath/Ura-Mawashi-Geri.JPG"
+            else -> null
         }
-        val key=photo.first
-        view.tag=key
-        val file=File(cacheDir,"karate_" + key + ".jpg")
-        fun showCached() { if(file.exists()) BitmapFactory.decodeFile(file.absolutePath)?.let { view.setImageBitmap(it) } }
-        showCached()
+        if(photo==null) {
+            view.setImageDrawable(null)
+            view.setBackgroundColor(Color.rgb(230,226,218))
+            view.contentDescription="No hay todavía una fotografía verificada para ${t.name}"
+        } else loadPhoto(view,photo,"tecnica_"+t.name.lowercase().replace(" ","_"))
+        return view
+    }
+
+    private fun loadPhoto(view:ImageView,url:String,key:String) {
+        val file=File(cacheDir,"karate_"+key+".jpg")
+        fun display() { if(file.exists()) BitmapFactory.decodeFile(file.absolutePath)?.let { view.setImageBitmap(it) } }
+        display()
         if(!file.exists()) Thread {
             try {
-                val connection=URL(photo.second).openConnection() as HttpURLConnection
+                val connection=URL(url).openConnection() as HttpURLConnection
                 connection.connectTimeout=12000; connection.readTimeout=15000
-                connection.setRequestProperty("User-Agent","KarateDoAcademy/1.1")
+                connection.setRequestProperty("User-Agent","KarateDoAcademy/1.2 (educational app)")
                 connection.connect()
                 connection.inputStream.use { input ->
                     val bitmap=BitmapFactory.decodeStream(input)
                     bitmap?.let { b -> FileOutputStream(file).use { out -> b.compress(Bitmap.CompressFormat.JPEG,88,out) } }
                 }
                 connection.disconnect()
-                runOnUiThread { if(view.tag==key) showCached() }
-            } catch (_:Exception) { runOnUiThread { if(view.tag==key) view.setImageDrawable(null) } }
+                runOnUiThread { display() }
+            } catch (_:Exception) { }
         }.start()
-        return view
     }
+
     private fun showClasses() {
         base("Plan para principiantes · 8 semanas")
         val weeks=listOf("Semana 1 · saludo, postura y equilibrio","Semana 2 · desplazamientos lentos","Semana 3 · puño directo al aire","Semana 4 · defensas básicas al aire","Semana 5 · equilibrio y preparación de patadas bajas","Semana 6 · coordinación de postura y defensa","Semana 7 · repaso de movimientos","Semana 8 · repaso con instructor")
