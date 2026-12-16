@@ -44,43 +44,43 @@ class MainActivity : Activity() {
         Technique("Mae-geri","Patada",5,"Patada frontal; comienza estudiando el equilibrio.","1. Sujétate cerca de una pared solo si necesitas equilibrio.\n2. Eleva poco la rodilla.\n3. Extiende suavemente la pierna sin buscar altura.\n4. Baja el pie con control.","No patees objetos ni personas. No fuerces la altura; mejor con instructor."),
         Technique("Yoko-geri","Patada",5,"Patada lateral; se aprende con supervisión.","1. Practica primero levantar la rodilla sin extender.\n2. Mantén el tronco estable.\n3. Baja el pie lentamente.","No intentes una patada alta ni uses apoyo inestable."),
         Technique("Mawashi-geri","Patada",5,"Patada circular; requiere coordinación y guía.","1. Aprende primero el equilibrio sobre un pie.\n2. Eleva la rodilla solo un poco.\n3. Practica el giro suave de la cadera sin patear.","No hagas contacto ni giros rápidos. Aprende con instructor.")
-        ,Technique("Musubi-dachi","Posición",0,"Posición formal de saludo.","1. Junta los talones suavemente.\\n2. Abre las puntas de los pies sin forzar.\\n3. Mantén la espalda erguida.","No fuerces tobillos ni rodillas.")
-        ,Technique("Heiko-dachi","Posición",0,"Posición natural con pies paralelos.","1. Separa los pies cómodamente.\\n2. Orienta ambos pies al frente.\\n3. Reparte el peso.","Evita bloquear las rodillas.")
-        ,Technique("Hachiji-dachi","Posición",0,"Posición natural con puntas ligeramente abiertas.","1. Separa los pies al ancho cómodo.\\n2. Abre un poco las puntas.\\n3. Relaja hombros y rodillas.","No exageres la apertura.")
-        ,Technique("Kiba-dachi","Posición",0,"Posición de jinete para trabajar estabilidad.","1. Separa los pies.\\n2. Flexiona poco las rodillas.\\n3. Mantén el tronco vertical.","No bajes más de lo que tu movilidad permite.")
-        ,Technique("Shiko-dachi","Posición",0,"Posición amplia usada en varios estilos.","1. Abre los pies con comodidad.\\n2. Flexiona suavemente.\\n3. Mantén las rodillas alineadas con los pies.","Detente si sientes dolor.")
-        ,Technique("Neko-ashi-dachi","Posición",0,"Posición de gato que requiere equilibrio.","1. Coloca la mayor parte del peso atrás.\\n2. Apoya delante con suavidad.\\n3. Mantén el cuerpo erguido.","Practica cerca de un apoyo estable.")
-        ,Technique("Sanchin-dachi","Posición",0,"Posición corta de estabilidad.","1. Coloca un pie delante del otro.\\n2. Mantén las rodillas suaves.\\n3. Respira con naturalidad.","Apréndela con instructor de tu estilo.")
-        ,Technique("Hangetsu-dachi","Posición",0,"Posición de media luna presente en Shotokan.","1. Coloca los pies en una base cómoda.\\n2. Flexiona suavemente.\\n3. Mantén la postura estable.","No fuerces la rotación de las rodillas.")
-        ,Technique("Fudo-dachi","Posición",0,"Posición firme y equilibrada.","1. Separa los pies.\\n2. Flexiona ligeramente.\\n3. Mantén el peso centrado.","Prioriza comodidad y equilibrio.")
-        ,Technique("Gyaku-zuki","Puño",3,"Puño inverso coordinado con la cadera.","1. Practica primero la postura.\\n2. Extiende el puño contrario a la pierna adelantada al aire.\\n3. Regresa con control.","No bloquees el codo ni golpees objetos.")
-        ,Technique("Kizami-zuki","Puño",3,"Puño directo corto con la mano adelantada.","1. Adopta una postura cómoda.\\n2. Extiende suavemente la mano adelantada.\\n3. Regresa sin perder equilibrio.","Practica al aire, sin contacto.")
-        ,Technique("Uraken-uchi","Puño",3,"Golpe técnico con el dorso del puño, estudiado sin contacto.","1. Mantén la muñeca alineada.\\n2. Ensaya una trayectoria pequeña y lenta.\\n3. Regresa a guardia.","No impactes superficies ni personas.")
-        ,Technique("Tate-zuki","Puño",3,"Puño vertical utilizado en distintas escuelas.","1. Cierra la mano sin apretar en exceso.\\n2. Mantén la muñeca recta.\\n3. Extiende lentamente al aire.","No hiperextiendas el codo.")
-        ,Technique("Mawashi-zuki","Puño",3,"Trayectoria circular de puño.","1. Aprende primero el recorrido sin fuerza.\\n2. Gira suavemente el torso.\\n3. Vuelve a la posición inicial.","No practiques con un compañero sin instructor.")
-        ,Technique("Kagi-zuki","Puño",3,"Puño curvo o de gancho en kihon.","1. Mantén el codo flexionado.\\n2. Ensaya un arco corto y controlado.\\n3. Regresa a guardia.","No hagas contacto.")
-        ,Technique("Shuto-uchi","Puño",3,"Técnica de mano abierta con el borde externo.","1. Mantén los dedos juntos y relajados.\\n2. Practica lentamente el recorrido.\\n3. Detén el movimiento con control.","No golpees objetos.")
-        ,Technique("Haito-uchi","Puño",3,"Técnica de mano abierta con el borde interno.","1. Mantén la mano relajada.\\n2. Estudia el movimiento lentamente.\\n3. Regresa a guardia.","Solo como ejercicio técnico al aire.")
-        ,Technique("Tettsui-uchi","Puño",3,"Golpe de martillo estudiado como forma técnica.","1. Mantén la muñeca alineada.\\n2. Ensaya el recorrido sin impacto.\\n3. Vuelve lentamente.","No golpees superficies.")
-        ,Technique("Empi-uchi","Puño",3,"Técnica de codo conocida también como hiji-ate.","1. Mantén el brazo cerca del cuerpo.\\n2. Practica un recorrido corto sin contacto.\\n3. Regresa a posición.","No practiques con otra persona.")
-        ,Technique("Shuto-uke","Defensa",4,"Defensa con mano abierta, común en varios katas.","1. Coloca las manos relajadas.\\n2. Practica la trayectoria lentamente.\\n3. Mantén hombros sueltos.","No bloquees golpes reales.")
-        ,Technique("Morote-uke","Defensa",4,"Defensa reforzada con ambos brazos.","1. Parte de una posición estable.\\n2. Coordina ambos brazos despacio.\\n3. Regresa con control.","Aprende la forma exacta con instructor.")
-        ,Technique("Juji-uke","Defensa",4,"Defensa cruzada con los antebrazos.","1. Cruza los antebrazos sin apretar.\\n2. Mantén las manos relajadas.\\n3. Abre lentamente.","No hagas contacto.")
-        ,Technique("Kake-uke","Defensa",4,"Movimiento de enganche o recepción.","1. Practica la trayectoria sin compañero.\\n2. Mantén el codo cómodo.\\n3. Regresa despacio.","No agarres ni retuerzas a nadie.")
-        ,Technique("Nagashi-uke","Defensa",4,"Desvío suave de una trayectoria imaginaria.","1. Mantén la postura estable.\\n2. Desplaza el antebrazo con suavidad.\\n3. Recupera guardia.","No pruebes con ataques reales.")
-        ,Technique("Otoshi-uke","Defensa",4,"Defensa descendente.","1. Eleva el brazo solo lo necesario.\\n2. Desciende con control.\\n3. Vuelve a la guardia.","Evita movimientos bruscos.")
-        ,Technique("Ushiro-geri","Patada",5,"Patada hacia atrás; exige orientación y equilibrio.","1. Practica primero mirar por encima del hombro.\\n2. Eleva la rodilla sin extender.\\n3. Baja el pie lentamente.","No patees hacia personas u objetos.")
-        ,Technique("Yoko-geri-keage","Patada",5,"Variante ascendente de la patada lateral.","1. Practica el equilibrio.\\n2. Eleva la rodilla hacia un lado.\\n3. Extiende poco y recoge.","No busques altura.")
-        ,Technique("Yoko-geri-kekomi","Patada",5,"Variante penetrante de la patada lateral.","1. Practica primero la cámara de rodilla.\\n2. Mantén el tronco estable.\\n3. Recoge y baja el pie.","Solo al aire y con supervisión.")
-        ,Technique("Mae-geri-kekomi","Patada",5,"Variante de empuje de la patada frontal.","1. Practica elevar la rodilla.\\n2. Extiende lentamente sin impacto.\\n3. Recoge y apoya.","No golpees sacos ni personas sin instructor.")
-        ,Technique("Mikazuki-geri","Patada",5,"Patada creciente o semicircular.","1. Practica el equilibrio primero.\\n2. Traza un arco pequeño con el pie.\\n3. Baja con control.","No fuerces la cadera.")
-        ,Technique("Ura-mawashi-geri","Patada",5,"Patada circular inversa, de nivel avanzado.","1. Estudia primero la trayectoria sin patear.\\n2. Practica el giro despacio.\\n3. Regresa a una postura estable.","No intentes altura ni velocidad; requiere instructor.")
-        ,Technique("Hiza-geri","Patada",5,"Movimiento técnico de rodilla.","1. Mantén el equilibrio.\\n2. Eleva la rodilla poco.\\n3. Baja el pie con control.","No hagas contacto con nadie.")
-        ,Technique("Ashi-barai","Patada",5,"Barrido de pie que requiere aprendizaje supervisado.","1. Estudia el desplazamiento sin compañero.\\n2. Practica el equilibrio.\\n3. No intentes derribar a nadie.","No realices barridos ni derribos en casa.")
-        ,Technique("Suri-ashi","Desplazamiento",0,"Desplazamiento deslizante manteniendo la base.","1. Flexiona suavemente las rodillas.\\n2. Desliza un pie sin cruzarlos.\\n3. Mantén la cabeza a la misma altura.","Hazlo despacio sobre suelo no resbaladizo.")
-        ,Technique("Ayumi-ashi","Desplazamiento",0,"Paso natural hacia delante o atrás.","1. Da un paso cómodo.\\n2. Mantén el equilibrio.\\n3. Recupera la postura.","Deja espacio alrededor.")
-        ,Technique("Tsugi-ashi","Desplazamiento",0,"Paso de seguimiento sin cruzar los pies.","1. Avanza un pie.\\n2. Acerca el otro sin juntarlos del todo.\\n3. Mantén la base.","No aceleres al principio.")
-        ,Technique("Yori-ashi","Desplazamiento",0,"Deslizamiento coordinado de ambos pies.","1. Mantén una base cómoda.\\n2. Desliza y acompaña el otro pie.\\n3. Mantén la distancia entre pies.","Practica en superficie segura.")
+        ,Technique("Musubi-dachi","Posición",0,"Posición formal de saludo.","1. Junta los talones suavemente.\n2. Abre las puntas de los pies sin forzar.\n3. Mantén la espalda erguida.","No fuerces tobillos ni rodillas.")
+        ,Technique("Heiko-dachi","Posición",0,"Posición natural con pies paralelos.","1. Separa los pies cómodamente.\n2. Orienta ambos pies al frente.\n3. Reparte el peso.","Evita bloquear las rodillas.")
+        ,Technique("Hachiji-dachi","Posición",0,"Posición natural con puntas ligeramente abiertas.","1. Separa los pies al ancho cómodo.\n2. Abre un poco las puntas.\n3. Relaja hombros y rodillas.","No exageres la apertura.")
+        ,Technique("Kiba-dachi","Posición",0,"Posición de jinete para trabajar estabilidad.","1. Separa los pies.\n2. Flexiona poco las rodillas.\n3. Mantén el tronco vertical.","No bajes más de lo que tu movilidad permite.")
+        ,Technique("Shiko-dachi","Posición",0,"Posición amplia usada en varios estilos.","1. Abre los pies con comodidad.\n2. Flexiona suavemente.\n3. Mantén las rodillas alineadas con los pies.","Detente si sientes dolor.")
+        ,Technique("Neko-ashi-dachi","Posición",0,"Posición de gato que requiere equilibrio.","1. Coloca la mayor parte del peso atrás.\n2. Apoya delante con suavidad.\n3. Mantén el cuerpo erguido.","Practica cerca de un apoyo estable.")
+        ,Technique("Sanchin-dachi","Posición",0,"Posición corta de estabilidad.","1. Coloca un pie delante del otro.\n2. Mantén las rodillas suaves.\n3. Respira con naturalidad.","Apréndela con instructor de tu estilo.")
+        ,Technique("Hangetsu-dachi","Posición",0,"Posición de media luna presente en Shotokan.","1. Coloca los pies en una base cómoda.\n2. Flexiona suavemente.\n3. Mantén la postura estable.","No fuerces la rotación de las rodillas.")
+        ,Technique("Fudo-dachi","Posición",0,"Posición firme y equilibrada.","1. Separa los pies.\n2. Flexiona ligeramente.\n3. Mantén el peso centrado.","Prioriza comodidad y equilibrio.")
+        ,Technique("Gyaku-zuki","Puño",3,"Puño inverso coordinado con la cadera.","1. Practica primero la postura.\n2. Extiende el puño contrario a la pierna adelantada al aire.\n3. Regresa con control.","No bloquees el codo ni golpees objetos.")
+        ,Technique("Kizami-zuki","Puño",3,"Puño directo corto con la mano adelantada.","1. Adopta una postura cómoda.\n2. Extiende suavemente la mano adelantada.\n3. Regresa sin perder equilibrio.","Practica al aire, sin contacto.")
+        ,Technique("Uraken-uchi","Puño",3,"Golpe técnico con el dorso del puño, estudiado sin contacto.","1. Mantén la muñeca alineada.\n2. Ensaya una trayectoria pequeña y lenta.\n3. Regresa a guardia.","No impactes superficies ni personas.")
+        ,Technique("Tate-zuki","Puño",3,"Puño vertical utilizado en distintas escuelas.","1. Cierra la mano sin apretar en exceso.\n2. Mantén la muñeca recta.\n3. Extiende lentamente al aire.","No hiperextiendas el codo.")
+        ,Technique("Mawashi-zuki","Puño",3,"Trayectoria circular de puño.","1. Aprende primero el recorrido sin fuerza.\n2. Gira suavemente el torso.\n3. Vuelve a la posición inicial.","No practiques con un compañero sin instructor.")
+        ,Technique("Kagi-zuki","Puño",3,"Puño curvo o de gancho en kihon.","1. Mantén el codo flexionado.\n2. Ensaya un arco corto y controlado.\n3. Regresa a guardia.","No hagas contacto.")
+        ,Technique("Shuto-uchi","Puño",3,"Técnica de mano abierta con el borde externo.","1. Mantén los dedos juntos y relajados.\n2. Practica lentamente el recorrido.\n3. Detén el movimiento con control.","No golpees objetos.")
+        ,Technique("Haito-uchi","Puño",3,"Técnica de mano abierta con el borde interno.","1. Mantén la mano relajada.\n2. Estudia el movimiento lentamente.\n3. Regresa a guardia.","Solo como ejercicio técnico al aire.")
+        ,Technique("Tettsui-uchi","Puño",3,"Golpe de martillo estudiado como forma técnica.","1. Mantén la muñeca alineada.\n2. Ensaya el recorrido sin impacto.\n3. Vuelve lentamente.","No golpees superficies.")
+        ,Technique("Empi-uchi","Puño",3,"Técnica de codo conocida también como hiji-ate.","1. Mantén el brazo cerca del cuerpo.\n2. Practica un recorrido corto sin contacto.\n3. Regresa a posición.","No practiques con otra persona.")
+        ,Technique("Shuto-uke","Defensa",4,"Defensa con mano abierta, común en varios katas.","1. Coloca las manos relajadas.\n2. Practica la trayectoria lentamente.\n3. Mantén hombros sueltos.","No bloquees golpes reales.")
+        ,Technique("Morote-uke","Defensa",4,"Defensa reforzada con ambos brazos.","1. Parte de una posición estable.\n2. Coordina ambos brazos despacio.\n3. Regresa con control.","Aprende la forma exacta con instructor.")
+        ,Technique("Juji-uke","Defensa",4,"Defensa cruzada con los antebrazos.","1. Cruza los antebrazos sin apretar.\n2. Mantén las manos relajadas.\n3. Abre lentamente.","No hagas contacto.")
+        ,Technique("Kake-uke","Defensa",4,"Movimiento de enganche o recepción.","1. Practica la trayectoria sin compañero.\n2. Mantén el codo cómodo.\n3. Regresa despacio.","No agarres ni retuerzas a nadie.")
+        ,Technique("Nagashi-uke","Defensa",4,"Desvío suave de una trayectoria imaginaria.","1. Mantén la postura estable.\n2. Desplaza el antebrazo con suavidad.\n3. Recupera guardia.","No pruebes con ataques reales.")
+        ,Technique("Otoshi-uke","Defensa",4,"Defensa descendente.","1. Eleva el brazo solo lo necesario.\n2. Desciende con control.\n3. Vuelve a la guardia.","Evita movimientos bruscos.")
+        ,Technique("Ushiro-geri","Patada",5,"Patada hacia atrás; exige orientación y equilibrio.","1. Practica primero mirar por encima del hombro.\n2. Eleva la rodilla sin extender.\n3. Baja el pie lentamente.","No patees hacia personas u objetos.")
+        ,Technique("Yoko-geri-keage","Patada",5,"Variante ascendente de la patada lateral.","1. Practica el equilibrio.\n2. Eleva la rodilla hacia un lado.\n3. Extiende poco y recoge.","No busques altura.")
+        ,Technique("Yoko-geri-kekomi","Patada",5,"Variante penetrante de la patada lateral.","1. Practica primero la cámara de rodilla.\n2. Mantén el tronco estable.\n3. Recoge y baja el pie.","Solo al aire y con supervisión.")
+        ,Technique("Mae-geri-kekomi","Patada",5,"Variante de empuje de la patada frontal.","1. Practica elevar la rodilla.\n2. Extiende lentamente sin impacto.\n3. Recoge y apoya.","No golpees sacos ni personas sin instructor.")
+        ,Technique("Mikazuki-geri","Patada",5,"Patada creciente o semicircular.","1. Practica el equilibrio primero.\n2. Traza un arco pequeño con el pie.\n3. Baja con control.","No fuerces la cadera.")
+        ,Technique("Ura-mawashi-geri","Patada",5,"Patada circular inversa, de nivel avanzado.","1. Estudia primero la trayectoria sin patear.\n2. Practica el giro despacio.\n3. Regresa a una postura estable.","No intentes altura ni velocidad; requiere instructor.")
+        ,Technique("Hiza-geri","Patada",5,"Movimiento técnico de rodilla.","1. Mantén el equilibrio.\n2. Eleva la rodilla poco.\n3. Baja el pie con control.","No hagas contacto con nadie.")
+        ,Technique("Ashi-barai","Patada",5,"Barrido de pie que requiere aprendizaje supervisado.","1. Estudia el desplazamiento sin compañero.\n2. Practica el equilibrio.\n3. No intentes derribar a nadie.","No realices barridos ni derribos en casa.")
+        ,Technique("Suri-ashi","Desplazamiento",0,"Desplazamiento deslizante manteniendo la base.","1. Flexiona suavemente las rodillas.\n2. Desliza un pie sin cruzarlos.\n3. Mantén la cabeza a la misma altura.","Hazlo despacio sobre suelo no resbaladizo.")
+        ,Technique("Ayumi-ashi","Desplazamiento",0,"Paso natural hacia delante o atrás.","1. Da un paso cómodo.\n2. Mantén el equilibrio.\n3. Recupera la postura.","Deja espacio alrededor.")
+        ,Technique("Tsugi-ashi","Desplazamiento",0,"Paso de seguimiento sin cruzar los pies.","1. Avanza un pie.\n2. Acerca el otro sin juntarlos del todo.\n3. Mantén la base.","No aceleres al principio.")
+        ,Technique("Yori-ashi","Desplazamiento",0,"Deslizamiento coordinado de ambos pies.","1. Mantén una base cómoda.\n2. Desliza y acompaña el otro pie.\n3. Mantén la distancia entre pies.","Practica en superficie segura.")
 
     )
 
@@ -171,7 +171,7 @@ class MainActivity : Activity() {
 
     // Busca una imagen para cada técnica, en lugar de limitarse a ocho enlaces fijos.
     private fun loadTechniquePhoto(view:ImageView,t:Technique) {
-        val key="tecnica_v2_"+t.name.lowercase().replace(" ","_")
+        val key="tecnica_v3_"+t.name.lowercase().replace(" ","_")
         val file=File(cacheDir,"karate_"+key+".jpg")
         if(file.exists()) {
             val cached=BitmapFactory.decodeFile(file.absolutePath)
@@ -184,8 +184,9 @@ class MainActivity : Activity() {
         Thread {
             var connection:HttpURLConnection?=null
             try {
-                val query=URLEncoder.encode("intitle:\"${t.name}\"","UTF-8")
-                val api="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=$query&gsrlimit=20&prop=imageinfo&iiprop=url&iiurlwidth=1600&format=json"
+                val searchName=t.name.replace("-", " ").replace(" ", " ").trim()
+                val query=URLEncoder.encode(searchName,"UTF-8")
+                val api="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=$query&gsrlimit=50&prop=imageinfo&iiprop=url&iiurlwidth=1600&format=json"
                 connection=(URL(api).openConnection() as HttpURLConnection).apply {
                     connectTimeout=20000
                     readTimeout=25000
@@ -209,7 +210,13 @@ class MainActivity : Activity() {
                     val info=page.optJSONArray("imageinfo")?.optJSONObject(0)
                     val candidate=info?.optString("thumburl")?.takeIf { it.isNotBlank() }
                         ?: info?.optString("url")?.takeIf { it.isNotBlank() }
-                    val titleMatches=normalizedTitle.contains(wanted) && normalizedTitle.length-wanted.length<=12
+                    val aliases=when(wanted) {
+                        "gyakuzuki" -> listOf("gyakuzuki","gyakucuki","gyakutsuki")
+                        "oizuki" -> listOf("oizuki","oitsuki")
+                        "maegerikekomi" -> listOf("maegerikekomi","maegerikomi")
+                        else -> listOf(wanted)
+                    }
+                    val titleMatches=aliases.any { alias -> normalizedTitle.contains(alias) }
                     if(candidate!=null && titleMatches) imageUrl=candidate
                 }
                 if(imageUrl==null) throw java.io.IOException("No se encontró una foto suficientemente relacionada")
