@@ -114,7 +114,7 @@ class MainActivity : Activity() {
 
     private fun showHome() {
         base("Tu camino en el karate")
-        val hero=ImageView(this).apply { scaleType=ImageView.ScaleType.CENTER_CROP; setBackgroundColor(Color.rgb(30,38,49)); contentDescription="Fotografía de karate para la portada" }
+        val hero=ImageView(this).apply { scaleType=ImageView.ScaleType.FIT_CENTER; setBackgroundColor(Color.rgb(30,38,49)); contentDescription="Fotografía de karate para la portada" }
         content.addView(hero,LinearLayout.LayoutParams(-1,230))
         loadPhoto(hero,"https://commons.wikimedia.org/wiki/Special:FilePath/EVD-kumite-064.jpg","portada_gedan")
         heading("DISCIPLINA · RESPETO · CONSTANCIA")
@@ -184,9 +184,9 @@ class MainActivity : Activity() {
         Thread {
             var connection:HttpURLConnection?=null
             try {
-                val searchName=t.name.replace("-", " ").replace(" ", " ").trim()
+                val searchName="karate "+t.name.replace("-", " ").trim()
                 val query=URLEncoder.encode(searchName,"UTF-8")
-                val api="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=$query&gsrlimit=50&prop=imageinfo&iiprop=url&iiurlwidth=1600&format=json"
+                val api="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=$query&gsrlimit=50&prop=imageinfo&iiprop=url|mime|mediatype&iiurlwidth=1400&format=json"
                 connection=(URL(api).openConnection() as HttpURLConnection).apply {
                     connectTimeout=20000
                     readTimeout=25000
@@ -208,8 +208,12 @@ class MainActivity : Activity() {
                     val title=rawTitle.substringAfter(":",rawTitle).lowercase()
                     val normalizedTitle=title.replace(Regex("[^a-z0-9]"),"")
                     val info=page.optJSONArray("imageinfo")?.optJSONObject(0)
+                    val mime=info?.optString("mime").orEmpty().lowercase()
+                    val mediaType=info?.optString("mediatype").orEmpty().uppercase()
                     val candidate=info?.optString("thumburl")?.takeIf { it.isNotBlank() }
                         ?: info?.optString("url")?.takeIf { it.isNotBlank() }
+                    val isRealBitmap=mediaType=="BITMAP" && mime in listOf("image/jpeg","image/png","image/webp")
+                    val looksLikeIcon=listOf("logo","icon","speaker","audio","sound","symbol","button").any { normalizedTitle.contains(it) }
                     val aliases=when(wanted) {
                         "gyakuzuki" -> listOf("gyakuzuki","gyakucuki","gyakutsuki")
                         "oizuki" -> listOf("oizuki","oitsuki")
@@ -217,7 +221,7 @@ class MainActivity : Activity() {
                         else -> listOf(wanted)
                     }
                     val titleMatches=aliases.any { alias -> normalizedTitle.contains(alias) }
-                    if(candidate!=null && titleMatches) imageUrl=candidate
+                    if(candidate!=null && isRealBitmap && !looksLikeIcon && titleMatches) imageUrl=candidate
                 }
                 if(imageUrl==null) throw java.io.IOException("No se encontró una foto suficientemente relacionada")
                 runOnUiThread {
